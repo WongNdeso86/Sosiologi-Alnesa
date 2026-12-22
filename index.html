@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Sosiologi — MAN 1 Yogyakarta</title>
+<meta name="description" content="Belajar sosiologi dari kehidupan sehari-hari. 34 bacaan kelas X, XI, XII MAN 1 Yogyakarta, dengan foto, diagram berpikir, flashcard, dan mode proyektor guru.">
+<meta property="og:title" content="Ruang Sosiologi — MAN 1 Yogyakarta">
+<meta property="og:description" content="Masyarakat itu dekat. Baca, lihat fotonya, ikuti diagramnya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="topbar">
+  <a class="brand" href="#/">
+    <img id="logo-alnesa" src="assets/logo-alnesa.png" alt="Logo MAN 1 Yogyakarta" onerror="this.onerror=null;this.src='assets/logo-alnesa.jpg'">
+    <span class="brand-text"><strong>Ruang Sosiologi</strong><small>MAN 1 Yogyakarta · ALNESA</small></span>
+  </a>
+  <nav>
+    <a href="#/">Beranda</a>
+    <a href="#/katalog">Semua Bacaan</a>
+    <a href="#/flashcard">Flashcard</a>
+    <a href="#/tantangan">Tantangan</a>
+    <button id="btn-search" aria-label="Cari materi">Cari</button>
+  </nav>
+</header>
+
+<div id="search-overlay" hidden>
+  <div class="search-box">
+    <input id="search-input" type="search" placeholder="Cari materi, tokoh, istilah… misalnya: norma, Durkheim, konflik" autocomplete="off">
+    <div id="search-results"></div>
+    <button id="search-close">Tutup</button>
+  </div>
+</div>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>
+  <img class="foot-logo" src="assets/logo-alnesa.png" alt="" onerror="this.onerror=null;this.src='assets/logo-alnesa.jpg'">
+  <p><strong>Ruang Sosiologi</strong> — dibuat untuk murid MAN 1 Yogyakarta belajar di rumah, dan untuk guru mengajar lewat proyektor di kelas.</p>
+  <p class="muted">Foto materi dari Wikimedia Commons, kredit tercantum di tiap foto. Materi ditulis ulang dari buku paket sosiologi.</p>
+  <a class="wa" href="https://wa.me/" target="_blank" rel="noopener">Konsultasi WA</a>
+</footer>
+
+<div id="projector" hidden></div>
+<script src="js/app.js"></script>
+</body>
+</html>
