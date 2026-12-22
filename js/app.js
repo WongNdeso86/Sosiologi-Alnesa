@@ -126,7 +126,6 @@ function beranda() {
     <div class="hero-inner">
       <p class="hero-kicker">Sosiologi · MAN 1 Yogyakarta</p>
       <h1>Masyarakat itu<br>dekat. Mulai dari<br><span class="rot" id="rot">${ROTASI[0]}</span></h1>
-      <p class="hero-sub">34 bacaan kelas X, XI, dan XII yang ditulis seperti guru ngobrol, bukan seperti buku paket. Ada foto tokoh dan kasusnya, diagram berpikirnya, dan flashcard buat mengulang sebelum ulangan.</p>
       <div class="hero-cta">
         <a class="btn btn-kuning" href="#/katalog">Mulai membaca</a>
         <a class="btn btn-garis" href="#/tantangan">Tantangan hari ini</a>
