@@ -1,0 +1,42 @@
+name: Extract assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract assets from ZIP in repo
+        run: |
+          python3 << 'PY'
+          import zipfile, pathlib
+          zips = sorted(pathlib.Path('.').glob('*.zip'))
+          print('ZIP:', zips)
+          assert zips
+          foto = pathlib.Path('assets/foto')
+          foto.mkdir(parents=True, exist_ok=True)
+          count = 0
+          logo = 0
+          with zipfile.ZipFile(zips[0]) as z:
+              for name in z.namelist():
+                  p = pathlib.Path(name)
+                  parts = p.parts
+                  if p.suffix.lower() == '.jpg' and 'foto' in parts and 'assets' in parts:
+                      (foto / p.name).write_bytes(z.read(name))
+                      count += 1
+                  elif p.name == 'logo-alnesa.png' and 'assets' in parts:
+                      pathlib.Path('assets/logo-alnesa.png').write_bytes(z.read(name))
+                      logo += 1
+          print('foto:', count, 'logo:', logo)
+          assert count == 102, count
+          assert logo == 1, logo
+          PY
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git status --short
+          git commit -m "Tambah folder assets (103 foto)"
+          git push
